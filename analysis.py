@@ -58,10 +58,38 @@ avgROI =df.groupby(by='ReleaseTime').ROI.mean().reset_index()
 avgROI.columns=['ReleaseTime', 'AVGROI']
 print(avgROI)
 
-#Q9:Is there a correlation between box offc collection and youtube likes? Is it positive or negative?
+#Q9:Is there a correlation between box offic collection and youtube likes? Is it positive or negative?
+corr =df[['BoxOfficeCollection','YoutubeLikes']].corr()
+print(corr)
+
+#q10: which genre of movies typicaly sees more Youtube Views?Draw boxplot for each genre of movies
+import seaborn as sns
+sns.boxplot(data =df,x='Genre', y='YoutubeViews')
+#Action Genre has the highest views.
+
+#Q1Which of the varaiables among Budget, BoxOfficeCollection, YoutubeView, Like and Dislikes are highly corelated?
+corr = df[['Budget', 'BoxOfficeCollection', 'YoutubeViews', 'YoutubeLikes', 'YoutubeDislikes']].corr()
+sns.heatmap(corr, annot=True)
+
+#Q12. During 2013−2015 period, highlight the genre of movies and their box office collection? Visualize with best fit graph.
+sns.barplot(data =df, x='Year', y='BoxOfficeCollection',hue='Genre' )
+
+#Q13. During 2013−2015, find the number of movies released in every year. Also, visualize with best fit graph.
+yearly_release =df.Year.value_counts()
+print(yearly_release)
+sns.countplot(data=df,x='Year')
 
 
+#Q14. Find the distribution of movie budget for every Genre.
+sns.displot(data=df, x='Budget',kind='kde',hue='Genre')
 
+#Q15. During 2013−2015, Visualize the number of YouTube likes and YouTube dislikes every year. Also, visualize with best fit graph
+df.groupby(by='Year').YoutubeLikes.sum()
+df.groupby(by='Year').YoutubeDislikes.sum()
+likes = [324180, 710142, 139431]
+dislikes = [58156, 104682, 17127]
+year = ['2013', '2014', '2015']
+compare=pd.DataFrame({'likes':likes,'dislikes':dislikes},index=year)
 
 
 
